@@ -1,16 +1,13 @@
-
+# QR-Based Geo-Fenced Student Attendance Management System
 -- =========================================================
--- QR-BASED GEO-FENCED STUDENT ATTENDANCE MANAGEMENT SYSTEM
--- FINAL INITIAL DATABASE SCHEMA
--- PostgreSQL 17 / Supabase
+-- QR-BASED ATTENDANCE MANAGEMENT SYSTEM
 -- =========================================================
 
 BEGIN;
 
 
 -- =========================================================
--- 1. USERS
--- Login credentials and account roles
+-- 1. USERS - Login credentials and account roles
 -- =========================================================
 
 CREATE TABLE users (
@@ -35,8 +32,7 @@ CREATE TABLE users (
 
 
 -- =========================================================
--- 2. BATCHES
--- Institution student batches
+-- 2. BATCHES - Institution student batches
 -- =========================================================
 
 CREATE TABLE batches (
@@ -53,10 +49,9 @@ CREATE TABLE batches (
 );
 
 
--- =========================================================
--- 3. STUDENTS
--- Student profiles linked to login accounts and batches
--- =========================================================
+-- ===================================================================
+-- 3. STUDENTS - Student profiles linked to login accounts and batches
+-- ===================================================================
 
 CREATE TABLE students (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -81,11 +76,10 @@ CREATE TABLE students (
 );
 
 
--- =========================================================
--- 4. INSTITUTION SETTINGS
--- Institution location, geofence and opening time
+-- =============================================================================
+-- 4. INSTITUTION SETTINGS - Institution location, geofence and opening time
 -- Only one settings record is permitted
--- =========================================================
+-- =============================================================================
 
 CREATE TABLE institution_settings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -114,10 +108,9 @@ CREATE TABLE institution_settings (
 );
 
 
--- =========================================================
--- 5. ATTENDANCE SESSIONS
--- One institution-wide session per attendance date
--- =========================================================
+-- ==========================================================================
+-- 5. ATTENDANCE SESSIONS - One institution-wide session per attendance date
+-- ==========================================================================
 
 CREATE TABLE attendance_sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -147,8 +140,7 @@ CREATE TABLE attendance_sessions (
 
 
 -- =========================================================
--- 6. QR TOKENS
--- Stores SHA-256 hashes of dynamic QR tokens
+-- 6. QR TOKENS - Stores SHA-256 hashes of dynamic QR tokens
 -- One token can be used by multiple students
 -- =========================================================
 
@@ -180,8 +172,7 @@ CREATE TABLE qr_tokens (
 
 
 -- =========================================================
--- 7. ATTENDANCE
--- Actual student attendance records
+-- 7. ATTENDANCE - Actual student attendance records
 -- One record per student per session
 -- =========================================================
 
@@ -221,10 +212,9 @@ CREATE TABLE attendance (
 );
 
 
--- =========================================================
--- 8. ADDITIONAL INDEXES
--- Improve common database lookup operations
--- =========================================================
+-- =================================================================
+-- 8. ADDITIONAL INDEXES - Improve common database lookup operations
+-- =================================================================
 
 CREATE INDEX idx_students_batch_id
     ON students(batch_id);
@@ -243,8 +233,9 @@ CREATE INDEX idx_qr_tokens_active_lookup
     WHERE revoked_at IS NULL;
 
 
--- =========================================================
+-- ==================================
 -- DATABASE SCHEMA CREATION COMPLETE
--- =========================================================
+-- ==================================
 
 COMMIT;
+
