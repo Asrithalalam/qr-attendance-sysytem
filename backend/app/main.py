@@ -1,7 +1,6 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
-
 from app.core.database import connect_db, close_db
 
 
