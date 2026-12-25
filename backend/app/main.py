@@ -1,8 +1,10 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+
+from fastapi import FastAPI, Depends
+from asyncpg import Connection
 
 from app.core.database import connect_db, close_db
-
+from app.core.dependencies import get_db
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -30,5 +32,12 @@ async def root():
     }
 
 
+@app.get("/test-db")
+async def test_db(db: Connection = Depends(get_db)):
+    result = await db.fetchval("SELECT 1")
 
+    return {
+        "message": "Database dependency working!",
+        "result": result
+    }
 
