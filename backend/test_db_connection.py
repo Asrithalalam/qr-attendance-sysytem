@@ -10,7 +10,7 @@ async def test_connection():
 
         from app.core import database
 
-        async with database.pool.acquire() as connection:
+        async with database.db_pool.acquire() as connection:
             result = await connection.fetchval("SELECT version()")
 
             print("\nDATABASE CONNECTION SUCCESSFUL!")

@@ -1,4 +1,4 @@
-# QR-Based Geo-Fenced Student Attendance Management System
+-- QR-Based Geo-Fenced Student Attendance Management System
 -- =========================================================
 -- QR-BASED ATTENDANCE MANAGEMENT SYSTEM
 -- =========================================================
